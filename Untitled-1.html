@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>814 clients And Hacks for any game</title>
+<meta name="description" content="Spooky hub — 814 clients And Hacks for any game">
+<style>
+  :root{
+    --bg:#05030a;
+    --card:#0f0e16cc;
+    --accent:#ff3b00;
+    --accent2:#9b2eff;
+    --muted:#cfc6ff;
+    --glow: 0 8px 40px rgba(155,46,255,0.18);
+  }
+
+  /* Reset + base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(900px 300px at 80% 8%, rgba(155,46,255,0.06), transparent 10%),
+      radial-gradient(700px 260px at 12% 90%, rgba(255,59,0,0.04), transparent 10%),
+      linear-gradient(180deg,#03010a 0%, #05030a 100%);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  /* Spooky floating background */
+  .spooky-bg{
+    position:fixed;
+    inset:-10% -10% auto -10%;
+    height:130vh;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(155,46,255,0.85), transparent 5%),
+      radial-gradient(circle at 80% 80%, rgba(0,255,170,0.6), transparent 4%),
+      radial-gradient(circle at 50% 40%, rgba(255,20,80,0.4), transparent 6%);
+    mix-blend-mode:screen;
+    opacity:0.08;
+    filter:blur(8px);
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:20;
+    backdrop-filter: blur(6px);
+    background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+    gap:16px;
+  }
+
+  /* Logo block (text) */
+  .logo {
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+  }
+  .logo .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .logo h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:1px;
+    color:var(--accent);
+    text-shadow: 0 4px 18px rgba(255,59,0,0.07);
+    font-weight:700;
+  }
+  .logo .subtitle{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  /* Big header banner */
+  .hero{
+    padding:48px 24px;
+    max-width:1200px;
+    margin:28px auto 12px;
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:28px;
+    align-items:start;
+    z-index:2;
+    position:relative;
+  }
+
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    padding:28px;
+    border-radius:14px;
+    box-shadow:var(--glow);
+  }
+
+  .hero h2{
+    margin:0 0 10px 0;
+    color:var(--accent2);
+    font-size:28px;
+    letter-spacing:0.6px;
+  }
+  .hero p.lead{
+    margin:0 0 18px 0;
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  /* Developer blurb (right column) */
+  .dev-box{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border-radius:12px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,0.03);
+    text-align:center;
+  }
+  .dev-box h3{margin:0 0 8px 0;color:var(--accent);}
+  .dev-box p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+  .dev-quote{
+    margin-top:12px;
+    padding:12px;
+    border-radius:8px;
+    background:rgba(0,0,0,0.25);
+    color:#ffddcc;
+    font-weight:600;
+    font-size:13px;
+  }
+
+  main{max-width:1200px;margin:0 auto;padding:0 18px 64px}
+
+  section.card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    padding:20px;
+    border-radius:12px;
+    margin:20px 0;
+    box-shadow:0 18px 50px rgba(0,0,0,0.5);
+  }
+
+  h3.section-title{
+    color:var(--accent2);
+    margin:0 0 12px 0;
+  }
+
+  /* Members list */
+  ul.member-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+  }
+  ul.member-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.02);
+    font-weight:600;
+  }
+
+  .badge{
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:rgba(255,59,0,0.12);
+    color:var(--accent);
+    border:1px solid rgba(255,59,0,0.06);
+  }
+
+  /* Games grid */
+  .games-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    margin-top:8px;
+  }
+  .game-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.03);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .game-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 30px 60px rgba(123,46,255,0.12);
+  }
+  .game-card img{display:block;width:100%;height:140px;object-fit:cover}
+  .game-card .meta{padding:12px}
+  .game-card h4{margin:0 0 6px 0;color:var(--accent)}
+  .game-card p{margin:0;color:var(--muted);font-size:13px}
+
+  /* Footer */
+  footer{
+    text-align:center;
+    color:var(--muted);
+    padding:28px 10px;
+    opacity:0.95;
+  }
+
+  /* Small screens */
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr}
+    .hero-card{order:2}
+  }
+
+  /* Subtle flicker for horror vibe */
+  @keyframes flicker {
+    0% { opacity:1 }
+    5% { opacity:0.85 }
+    10% { opacity:1 }
+    20% { opacity:0.9 }
+    30% { opacity:1 }
+    100% { opacity:1 }
+  }
+  .logo h1 { animation: flicker 3.5s infinite linear; }
+</style>
+</head>
+<body>
+  <div class="spooky-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="logo" aria-hidden="false">
+      <!-- Big text logo, per request -->
+      <div class="brand">
+        <h1>814 clients And Hacks for any game</h1>
+        <div class="subtitle">Spooky • Horror • Gaming Hub</div>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#members">Members</a>
+      <a href="#developers">Developers</a>
+      <a href="#games">Games</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / Intro -->
+    <section id="home" class="hero-card hero">
+      <div>
+        <h2>814 clients And Hacks — spooky hub</h2>
+        <p class="lead">Welcome to 814 . A dark, styled showcase for clients and builds. Browse members, meet the dev's , and peek at the supported game clients below.
+          We Will Be Adding Spoofer's Soon</p>
+
+        <!-- small summary box -->
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <div style="background:rgba(108, 26, 250, 0.08);padding:10px;border-radius:10px;font-weight:600;color:var(--accent2)">Horror Theme</div>
+          <div style="background:rgba(255, 60, 0, 0);padding:10px;border-radius:10px;font-weight:600;color:var(--accent)">Clients & Demos</div>
+          <div style="background:rgba(90, 8, 8, 0.02);padding:10px;border-radius:10px;font-weight:600;color:var(--muted)">Safe Showcase</div>
+        </div>
+      </div>
+
+      <aside class="dev-box" aria-labelledby="dev-title">
+        <h3 id="dev-title">Lead Developer</h3>
+        <p style="font-size:14px;margin:0 0 10px 0"><strong>㊕✟༒Killerroomba༒✟㊕</strong></p>
+        <!-- exact description requested -->
+        <div class="dev-quote">
+          Hi im  ㊕✟༒Killerroomba༒✟㊕ im a dev that makes game hacks and clients for any game .
+        </div>
+      </aside>
+    </section>
+
+    <!-- Members -->
+    <section id="members" class="card" aria-labelledby="members-title">
+      <h3 id="members-title" class="section-title">Members</h3>
+      <ul class="member-list" aria-live="polite">
+        <li><span>Natbag23</span><span class="badge">Member</span></li>
+        <li><span>Dark_709</span><span class="badge">Member</span></li>
+        <li><span>ToToRo</span><span class="badge">Member</span></li>
+        <li><span>Michael</span><span class="badge">Member</span></li>
+      </ul>
+    </section>
+
+    <!-- Developers -->
+    <section id="developers" class="card" aria-labelledby="devs-title">
+      <h3 id="devs-title" class="section-title">Developers</h3>
+      <ul class="member-list">
+        <li><span>㊕✟༒Killerroomba༒✟㊕</span><span class="badge">Developer</span></li>
+      </ul>
+    </section>
+
+    <!-- Games -->
+    <section id="games" class="card" aria-labelledby="games-title">
+      <h3 id="games-title" class="section-title">Game Clients</h3>
+      <div class="games-grid" role="list">
+        <article class="game-card" role="listitem" aria-label="BO7 Client">
+          <img src="https://i.imgur.com/LzMEcmC.jpeg" alt="BO7 artwork">
+          <div class="meta">
+            <h4>BO7 Client</h4>
+            <p>Community builds, configs, and custom client setup for BO7.</p>
+          </div>
+        </article>
+
+        <article class="game-card" role="listitem" aria-label="Roblox Client">
+          <img src="https://i.imgur.com/z2aX2Tb.jpeg" alt="Roblox artwork">
+          <div class="meta">
+            <h4>Roblox Client</h4>
+            <p>Exclusive Roblox experiences, UGC collaborations, and setup guides.</p>
+          </div>
+        </article>
+
+        <article class="game-card" role="listitem" aria-label="ARK: Survival Ascended Client">
+          <img src="https://i.imgur.com/tLCpGkI.jpeg" alt="ARK artwork">
+          <div class="meta">
+            <h4>ARK: Survival Ascended Client</h4>
+            <p>Server builds, survival guides, and player mods for ARK: SA.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 — 814 clients And Hacks for any game —  (This page is a safe UI demo; it does not perform any network tracking or file-writing.)
+  </footer>
+</body>
+</html>
